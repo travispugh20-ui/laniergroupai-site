@@ -510,3 +510,32 @@ h2 {
   .wrap { width: min(var(--max), calc(100% - 1.6rem)); }
   .brand-name { display: none; }
 }
+
+/* Legal pages */
+.legal-page {
+  padding: 3.25rem 0 4.5rem;
+}
+.legal-page h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.5rem;
+  color: var(--teal-deep);
+}
+.legal-page .updated {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin: 0 0 2rem;
+}
+.legal-page h2 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--teal);
+  margin: 2rem 0 0.6rem;
+}
+.legal-page p { margin: 0 0 1rem; }
+.legal-page a { color: var(--teal); font-weight: 600; }
+
