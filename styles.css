@@ -194,7 +194,7 @@ a:hover { color: var(--copper-deep); }
 .hero .btn-row { justify-content: center; }
 
 /* Sections */
-section { padding: 4.25rem 0; }
+section { padding: 4.25rem 0; scroll-margin-top: 4.5rem; }
 .section-kicker {
   font-family: var(--mono);
   letter-spacing: 0.14em;
@@ -385,14 +385,31 @@ h2 {
   justify-content: center;
   align-items: center;
 }
+.about-art figure { margin: 0; text-align: center; }
 .about-art img {
-  width: min(280px, 70%);
+  width: min(320px, 100%);
   height: auto;
-  border-radius: 48px;
-  border: none;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 102, 43, 0.45);
+  object-fit: cover;
+}
+.about-art figcaption {
+  margin-top: 0.75rem;
+  color: var(--cream);
+}
+.about-art figcaption strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+.about-art figcaption span {
+  font-size: 0.95rem;
+  color: rgba(247, 243, 236, 0.82);
 }
 @media (max-width: 860px) {
-  .about-art img { width: min(180px, 50%); }
+  .about-art img { width: min(240px, 70%); }
 }
 
 /* Footer */
@@ -462,7 +479,7 @@ h2 {
 @media (max-width: 860px) {
   .cards, .plans, .about-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
-  .about-art { order: -1; max-width: 28rem; }
+  .about-art { max-width: 28rem; margin-inline: auto; }
   .nav { display: none; }
   .nav-toggle:checked ~ .nav,
   #nav-toggle:checked ~ .nav {
@@ -562,6 +579,7 @@ h2 {
 .trust-title { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 1rem; color: var(--cream); }
 .trust-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; }
 .trust-list li { font-size: 1.02rem; line-height: 1.5; color: rgba(247, 243, 236, 0.92); }
+.trust-list li:last-child { grid-column: 1 / -1; }
 .trust-list strong { display: block; color: var(--copper-light); font-size: 1.08rem; margin-bottom: 0.15rem; }
 @media (max-width: 700px) { .trust-list { grid-template-columns: 1fr; } .trust { padding: 1.3rem 1.2rem 1rem; } }
 .offer-box { background: var(--white); border: 2px solid var(--copper); padding: 1rem 1.2rem; margin: 0 0 1.6rem; }
