@@ -12,7 +12,7 @@ The Lanier Group is based in Texas and works with clients worldwide. It was foun
 
 ## How work starts
 
-1. A quote form shows plan options and estimated costs up front.
+1. A short intake form (https://laniergroupai.net/special) or a detailed quote form; plan prices are posted on the site up front.
 2. Travis Pugh sends a written proposal. Work starts only after the client approves it.
 3. Onboarding includes access setup and profile cleanup in month one.
 4. Social content is delivered in weekly batches the client approves. The client approves one whole week of posts in one batch.
@@ -37,7 +37,8 @@ December Special: setup is free when you and a teammate sign up together by Dece
 
 ## Contact
 
-- Quote form: https://docs.google.com/forms/d/e/1FAIpQLSd84YS4mskmboreziiZhOmienz62beSplBAa7D2ejg4f9mYHA/viewform
+- Short intake form: https://laniergroupai.net/special
+- Detailed quote form: https://docs.google.com/forms/d/e/1FAIpQLSd84YS4mskmboreziiZhOmienz62beSplBAa7D2ejg4f9mYHA/viewform
 - Email: hello@laniergroupai.net
 - Privacy: https://laniergroupai.net/privacy.html
 - Terms: https://laniergroupai.net/terms.html
