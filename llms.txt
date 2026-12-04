@@ -37,8 +37,8 @@ Starting prices. The final price is in the written proposal after the free evalu
 - AI Office Setup: starting at $1,297 one-time, up to 10 users, plus $75 per extra user.
 - AI Office Training: $997 per workshop, up to 10 staff.
 - AI Office Support: starting at $197 per month, billed separately from setup and training. Month to month after the first 3 months. Not a full IT help desk.
-- AI Contractor Office: starting at $2,497 one-time (Setup + Training plus contractor workflows). First month of Support included, then $197/month. For home-service contractors, including restoration, roofers, HVAC, and plumbers.
-- AI Service Office: starting at $2,497 one-time (Setup + Training plus service workflows). First month of Support included, then $197/month.
+- AI Contractor Office: starting at $2,297 one-time (Setup + Training plus contractor workflows). First month of Support included, then $197/month. For home-service contractors, including restoration, roofers, HVAC, and plumbers.
+- AI Service Office: starting at $2,297 one-time (Setup + Training plus service workflows). First month of Support included, then $197/month.
 
 ## Accounts and content
 

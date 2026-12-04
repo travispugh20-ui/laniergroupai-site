@@ -18,9 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=officev4green20261204">
+  <link rel="stylesheet" href="styles.css?v=officev3green20261204">
+  <meta property="og:image" content="https://laniergroupai.net/assets/og-ai-office-green.png?v=v3green20261204">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Lanier Group AI Office. You’re already paying for future tech. Let’s start using it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://laniergroupai.net/assets/og-ai-office-green.png?v=v3green20261204">
 </head>
-<body class="aio-page">
+<body class="aio-page theme-green">
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">
@@ -32,7 +38,8 @@
       <nav class="nav" id="site-nav">
         <a href="/">Home</a>
         <a href="#angles">What we help with</a>
-        <a class="btn" href="#evaluate">Free evaluation</a>
+        <a href="plan-builder.html">Plan builder</a>
+        <a class="btn" href="plan-builder.html?path=eval">Free evaluation</a>
       </nav>
     </div>
   </header>
@@ -50,12 +57,12 @@
       <div class="wrap aio-hero-grid">
         <div class="aio-hero-copy">
           <p class="aio-kicker">The Lanier Group &middot; AI Office</p>
-          <h1 class="aio-headline"><span class="aio-h-line">You&rsquo;re already paying</span> <span class="aio-h-line">for future tech.</span></h1>
-          <p class="aio-accent">Let&rsquo;s start using it.</p>
+          <h1 class="aio-headline sans-headline"><span class="aio-h-line">You&rsquo;re already paying</span> <span class="aio-h-line">for future tech.</span></h1>
+          <p class="aio-accent sans-accent">Let&rsquo;s start using it.</p>
           <p class="aio-support">You may have access to powerful software you&rsquo;re already paying for.</p>
           <div class="aio-cta-wrap">
             <span class="aio-cta-flare" aria-hidden="true"></span>
-            <a class="btn btn-lime" href="#evaluate">Book your free 20-minute AI Office Evaluation</a>
+            <a class="btn btn-lime" href="plan-builder.html?path=eval">Book your free 20-minute AI Office Evaluation</a>
           </div>
           <p class="aio-hero-contact"><a href="tel:+19454034434">(945) 403-4434</a> &middot; <a href="mailto:hello@laniergroupai.net">hello@laniergroupai.net</a></p>
         </div>
@@ -176,10 +183,10 @@
                 <li>We find the two or three places you lose time or leads, such as missed calls, slow quotes, or paperwork piling up.</li>
                 <li>You get a short written proposal with scope and price. No obligation.</li>
               </ul>
-              <p class="aio-call-note">We&rsquo;ll call you to schedule. No texts.</p>
+              <p class="aio-call-note">We&rsquo;ll call you to confirm a time for a short intro call.</p>
             </div>
             <div class="plan-actions">
-              <a class="btn" href="#evaluate">Book your free evaluation</a>
+              <a class="btn" href="plan-builder.html?path=eval">Book your free evaluation</a>
               <a class="btn btn-outline" href="tel:+19454034434">Call (945) 403-4434</a>
             </div>
           </div>
@@ -240,13 +247,13 @@
         <div class="aio-pkgs">
           <article class="aio-pkg">
             <h3>AI Contractor Office</h3>
-            <p class="aio-price">Starting at $2,497 <span>one-time</span></p>
+            <p class="aio-price">Starting at $2,297 <span>one-time</span></p>
             <p class="aio-support-add">+ Support $197/mo after your first month</p>
             <p>Setup and Training, plus contractor workflows for estimates, scheduling, customer follow-ups, job photos, and paperwork. For home-service contractors, including restoration, roofers, HVAC, and plumbers.</p>
           </article>
           <article class="aio-pkg">
             <h3>AI Service Office</h3>
-            <p class="aio-price">Starting at $2,497 <span>one-time</span></p>
+            <p class="aio-price">Starting at $2,297 <span>one-time</span></p>
             <p class="aio-support-add">+ Support $197/mo after your first month</p>
             <p>Setup and Training, plus service workflows for customer questions, appointment booking, invoicing help, and office admin. For other small service businesses.</p>
           </article>
@@ -264,26 +271,16 @@
             <a class="btn" href="tel:+19454034434">Call (945) 403-4434</a>
             <a class="aio-email" href="mailto:hello@laniergroupai.net">Email hello@laniergroupai.net</a>
           </div>
-          <p class="aio-call-note">We&rsquo;ll call you to schedule. No texts.</p>
+          <p class="aio-call-note">We&rsquo;ll call you to confirm a time for a short intro call.</p>
         </div>
-        <!-- Preview form: intentionally not connected to any backend. Do not wire it up without Travis's approval. -->
-        <form class="aio-form" id="aio-form" novalidate>
-          <div class="aio-field">
-            <label for="aio-name">Name</label>
-            <input id="aio-name" name="name" type="text" autocomplete="name">
-          </div>
-          <div class="aio-field">
-            <label for="aio-business">Business name</label>
-            <input id="aio-business" name="business" type="text" autocomplete="organization">
-          </div>
-          <div class="aio-field">
-            <label for="aio-phone">Phone number</label>
-            <input id="aio-phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-          <button class="btn" type="submit">Book your free 20-minute AI Office Evaluation</button>
-          <p class="aio-form-note">We&rsquo;ll call you to schedule. No texts.</p>
-          <p class="aio-preview-note" id="aio-preview-note" role="status" aria-live="polite">This form isn&rsquo;t connected yet. To book your evaluation, call (945) 403-4434 or email <a href="mailto:hello@laniergroupai.net">hello@laniergroupai.net</a>.</p>
-        </form>
+        <div class="aio-eval-cta-card">
+          <h3>Two ways to start</h3>
+          <p><strong>Free evaluation.</strong> Answer a few short questions and pick 2 or 3 times for a short intro call. No login needed.</p>
+          <a class="btn btn-lime" href="plan-builder.html?path=eval">Start with a free evaluation</a>
+          <p><strong>I already know what I want.</strong> Build your plan from the bundle or &agrave; la carte and see a starting estimate.</p>
+          <a class="btn btn-outline" href="plan-builder.html?path=known">Build my plan</a>
+          <p class="fine">No payment is taken on this site. Nothing is set up or billed until you approve a written proposal.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -295,11 +292,5 @@
     </div>
   </footer>
 
-  <script>
-    document.getElementById("aio-form").addEventListener("submit", function (event) {
-      event.preventDefault();
-      document.getElementById("aio-preview-note").classList.add("is-visible");
-    });
-  </script>
 </body>
 </html>
