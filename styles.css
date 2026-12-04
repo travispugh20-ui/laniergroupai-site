@@ -2016,3 +2016,145 @@ body.theme-green .legal-page h1, body.theme-green .legal-page h2 { color: #fff; 
 body.theme-green .legal-page .updated { color: var(--em-eyebrow); }
 body.theme-green main h1, body.theme-green main h2 { color: #fff; }
 .pb-after { display: block; font-weight: 400; color: var(--em-muted); font-size: 0.82rem; }
+
+
+/* ========================================================================
+   PREVIEW (not live) — subtle hero bubble pop on the circle-and-dot motif
+   ======================================================================== */
+.aio-hero-motif {
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.aio-pop-stage {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  max-width: 100%;
+}
+.aio-pop-stage .aio-wheel {
+  width: min(100%, 260px);
+  display: block;
+}
+.aio-pop-flash,
+.aio-pop-bits {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  z-index: 2;
+}
+.aio-pop-flash {
+  width: 72%;
+  aspect-ratio: 1;
+  border: 2px solid #C8FC2C;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(200, 252, 44, 0.3);
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+}
+.aio-pop-bits {
+  width: 0;
+  height: 0;
+}
+.aio-pop-bits i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C8FC2C;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.aio-pop-bits i:nth-child(even) { background: #169E60; }
+.aio-pop-bits i:nth-child(3n) { background: #0C7A4A; width: 5px; height: 5px; }
+.aio-pop-bits i:nth-child(5) { background: #F8FFE6; width: 4px; height: 4px; }
+
+/* 2s cycle: pop in ~400ms, stay gone, fade back in from 1.6s */
+.aio-hero-motif.is-popping .aio-hub,
+.aio-hero-motif.is-popping .aio-hub-flash {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: aio-bubble-hub-pop 2s ease-out both;
+}
+.aio-hero-motif.is-popping .aio-hub-flash {
+  animation-name: aio-bubble-flash-fade;
+}
+.aio-hero-motif.is-popping .aio-ring,
+.aio-hero-motif.is-popping .aio-spokes {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: aio-bubble-rings-pop 2s ease-out both;
+}
+.aio-hero-motif.is-popping .aio-ring-2 { animation-delay: 0.03s; }
+.aio-hero-motif.is-popping .aio-ring-3 { animation-delay: 0.06s; }
+.aio-hero-motif.is-popping .aio-ring-4 { animation-delay: 0.09s; }
+.aio-hero-motif.is-popping .aio-pop-flash {
+  animation: aio-bubble-flash 420ms ease-out both;
+}
+.aio-hero-motif.is-popping .aio-pop-bits i {
+  animation: aio-bubble-bit 460ms ease-out both;
+}
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(1) { --x: 0px; --y: -78px; }
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(2) { --x: 55px; --y: -55px; animation-delay: 0.03s; }
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(3) { --x: 78px; --y: 0px; animation-delay: 0.02s; }
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(4) { --x: 55px; --y: 55px; animation-delay: 0.05s; }
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(5) { --x: 0px; --y: 78px; animation-delay: 0.01s; }
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(6) { --x: -55px; --y: 55px; animation-delay: 0.04s; }
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(7) { --x: -78px; --y: 0px; animation-delay: 0.02s; }
+.aio-hero-motif.is-popping .aio-pop-bits i:nth-child(8) { --x: -55px; --y: -55px; animation-delay: 0.05s; }
+
+@keyframes aio-bubble-hub-pop {
+  0% { transform: scale(1); opacity: 1; }
+  8% { transform: scale(1.26); opacity: 1; }
+  20% { transform: scale(0); opacity: 0; }
+  80% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes aio-bubble-flash-fade {
+  0% { transform: scale(1); opacity: 0.5; }
+  15% { transform: scale(1.15); opacity: 0; }
+  80% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes aio-bubble-rings-pop {
+  0% { transform: scale(1); opacity: 1; }
+  10% { transform: scale(1.07); opacity: 1; }
+  20% { transform: scale(1.34); opacity: 0; }
+  80% { transform: scale(0.76); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes aio-bubble-flash {
+  0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.48); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.22); }
+}
+@keyframes aio-bubble-bit {
+  0% { transform: translate(calc(-50% + (var(--x) * 0.18)), calc(-50% + (var(--y) * 0.18))) scale(0.7); opacity: 0.95; }
+  100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.12); opacity: 0; }
+}
+
+.aio-hero-motif.is-soft-pop .aio-wheel {
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aio-hero-motif.is-popping .aio-hub,
+  .aio-hero-motif.is-popping .aio-hub-flash,
+  .aio-hero-motif.is-popping .aio-ring,
+  .aio-hero-motif.is-popping .aio-spokes,
+  .aio-hero-motif.is-popping .aio-pop-flash,
+  .aio-hero-motif.is-popping .aio-pop-bits i {
+    animation: none !important;
+  }
+  .aio-hero-motif.is-popping .aio-pop-flash,
+  .aio-hero-motif.is-popping .aio-pop-bits {
+    display: none;
+  }
+  .aio-hero-motif.is-soft-pop .aio-wheel {
+    opacity: 0.55;
+    transition: opacity 0.4s ease;
+  }
+}
