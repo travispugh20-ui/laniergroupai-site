@@ -301,9 +301,30 @@
     });
 
     // Deep links: plan-builder.html?path=eval | ?path=known
+    // Optional ?industry=<slug> prefills the questionnaire if the option exists.
     var qs = new URLSearchParams(window.location.search);
     var p = (qs.get("path") || "").toLowerCase();
     if (p === "eval" || p === "known") setPath(p);
+    var industryMap = {
+      plumbing: "Plumbing",
+      hvac: "HVAC",
+      electricians: "Electrical",
+      construction: "Construction",
+      "home-builders": "Construction",
+      "auto-repair": "Mechanic or auto shop",
+      "home-services": "Other home service business",
+      "pest-control": "Pest control",
+      roofing: "Roofing",
+      "site-acquisition": "Other small business"
+    };
+    var industrySlug = (qs.get("industry") || "").toLowerCase();
+    var industryLabel = industryMap[industrySlug] || "";
+    var industrySelect = document.querySelector('select[name="industry"]');
+    if (industrySelect && industryLabel) {
+      var opts = Array.prototype.slice.call(industrySelect.options);
+      var match = opts.filter(function (o) { return o.text === industryLabel; })[0];
+      if (match) industrySelect.value = match.value || match.text;
+    }
     setMode("bundle");
     showStep(1);
   });
