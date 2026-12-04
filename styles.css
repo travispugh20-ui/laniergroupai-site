@@ -824,15 +824,31 @@ h2 {
 }
 .site-header .nav .btn { padding: 0.55rem 1rem; }
 
-/* The Lanier Group AI Office — ladder and packages (replaces Office in a Box on this preview) */
+/* The Lanier Group AI Office — one-time vs monthly support (preview) */
 #ai-office-plans, #ladder { scroll-margin-top: 4.5rem; }
-.aio-pricing-intro { max-width: 46rem; color: var(--ink-muted); margin: -0.4rem 0 1.6rem; font-size: 1.05rem; }
+.aio-pricing-intro { max-width: 46rem; color: var(--ink-muted); margin: -0.4rem 0 0.7rem; font-size: 1.05rem; }
+.aio-starting-note {
+  font-weight: 700;
+  color: var(--copper-deep);
+  margin: 0 0 1.5rem;
+  font-size: 1.02rem;
+}
+.aio-band-label {
+  font-family: var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--copper-deep);
+  margin: 0 0 0.75rem;
+}
 .aio-ladder {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.1rem;
-  margin-bottom: 2.2rem;
+  margin-bottom: 2rem;
 }
+.aio-onetime { margin-bottom: 1.6rem; }
 .aio-step, .aio-pkg {
   background: var(--white);
   border: 1px solid var(--cream-dark);
@@ -848,12 +864,29 @@ h2 {
   font-weight: 700;
   margin-bottom: 0.55rem;
 }
-.aio-step h3, .aio-pkg h3 {
+.aio-step h3, .aio-pkg h3, .aio-monthly h3 {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: var(--charcoal);
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.35rem;
+}
+.aio-price {
+  font-weight: 700;
+  color: var(--copper-deep);
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+.aio-price span {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+.aio-price-sub, .aio-call-note {
+  flex: none;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.85rem;
 }
 .price-after {
   font-weight: 700;
@@ -861,17 +894,66 @@ h2 {
   margin: 0 0 0.7rem;
   font-size: 1rem;
 }
-.aio-step p, .aio-pkg p { color: var(--ink-muted); font-size: 0.98rem; margin: 0 0 1rem; flex: 1; }
+.aio-step ul, .aio-pkg ul, .aio-monthly ul, .aio-eval-lead ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+.aio-step li, .aio-pkg li, .aio-monthly li, .aio-eval-lead li { margin: 0 0 0.4rem; }
+.aio-step p, .aio-pkg p { color: var(--ink-muted); font-size: 0.98rem; margin: 0 0 1rem; }
+.aio-pkg p { flex: 1; }
 .aio-step .plan-actions, .aio-pkg .plan-actions { margin-top: auto; }
+.aio-eval-lead { margin: 0 0 1.8rem; }
+.aio-eval-lead-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(14rem, 18rem);
+  gap: 1.2rem 1.5rem;
+  align-items: center;
+}
+.aio-eval-lead .plan-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+.aio-monthly {
+  background: var(--charcoal);
+  color: var(--soft, #F7F3EC);
+  padding: 1.5rem 1.5rem 1.35rem;
+  margin: 0 0 2.3rem;
+  border-top: 5px solid var(--copper);
+}
+.aio-monthly .aio-band-label { color: var(--copper-light); margin-bottom: 0.9rem; }
+.aio-monthly h3 { color: var(--white); font-size: 1.45rem; }
+.aio-monthly .aio-price { color: var(--copper-light); font-size: 1.55rem; margin-bottom: 0.45rem; }
+.aio-monthly .aio-price span { color: #C5DDDA; font-size: 1rem; }
+.aio-recurring-note {
+  font-weight: 700;
+  color: var(--white);
+  margin: 0;
+  font-size: 1.02rem;
+  max-width: 22rem;
+}
+.aio-monthly-inner {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 1.2fr;
+  gap: 1.2rem 2rem;
+  align-items: start;
+}
+.aio-monthly ul { margin: 0; color: #D5DEDC; }
+.aio-monthly li { color: #D5DEDC; }
 .aio-pkg-title {
   font-family: var(--serif);
   font-size: 1.35rem;
   color: var(--charcoal);
-  margin: 0.4rem 0 0.5rem;
+  margin: 0.2rem 0 0.5rem;
 }
-.aio-pkg-intro { color: var(--ink-muted); max-width: 44rem; margin: 0 0 1.3rem; }
+.aio-pkg-intro { color: var(--ink-muted); max-width: 46rem; margin: 0 0 1.3rem; }
 .aio-pkgs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 .aio-pkg { border-top: 4px solid var(--copper); }
+.aio-support-add {
+  font-weight: 700;
+  color: var(--copper-deep);
+  margin: 0 0 0.8rem !important;
+  font-size: 1.02rem;
+}
 @media (max-width: 860px) {
-  .aio-ladder, .aio-pkgs { grid-template-columns: 1fr; }
+  .aio-ladder, .aio-pkgs, .aio-eval-lead-grid, .aio-monthly-inner { grid-template-columns: 1fr; }
+  .aio-eval-lead .plan-actions { align-items: stretch; }
 }

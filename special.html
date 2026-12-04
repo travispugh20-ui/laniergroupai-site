@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=officev220261204">
+  <link rel="stylesheet" href="styles.css?v=officev320261204">
   </head>
 <body>
   <header class="site-header">
@@ -61,7 +61,7 @@
           </div>
           <h2>What you get</h2>
           <ul class="special-list">
-            <li>Social Media Manager plans start at <strong>$297/mo + $149 setup</strong>. The Lanier Group AI Office is priced after your free 20-minute evaluation. <a href="/#pricing">See plans and the AI Office</a>.</li>
+            <li>Social Media Manager plans start at <strong>$297/mo + $149 setup</strong>. The Lanier Group AI Office starts with a free 20-minute evaluation. Setup starts at <strong>$1,297 one-time</strong>. Training is <strong>$997 per workshop</strong>. Support starts at <strong>$197/month</strong>. Starting prices. Your final price is in the written proposal after your free evaluation. <a href="/#pricing">See plans and the AI Office</a>.</li>
             <li>Weekly posts, each with a graphic or a short video. You approve every post before it goes live. Anything not approved is held, not posted.</li>
             <li>Software and platform fees are billed separately. 3-month start. Terms apply.</li>
             <li class="offer-only">During the December Special, Social Media Manager setup is waived for you and for one teammate who signs up with you.</li>
@@ -100,9 +100,12 @@
               <option value="Social Media Manager — Basic: $297/mo + $149 one-time setup, 4 posts/week">Social Media Manager: Basic ($297/mo + $149 setup)</option>
               <option value="Social Media Manager — Next Level: $497/mo, 5 posts/week, no setup fee">Social Media Manager: Next Level ($497/mo)</option>
               <option value="Social Media Manager — Next Level+: $797/mo, daily posts, no setup fee">Social Media Manager: Next Level+ ($797/mo)</option>
-              <option value="The Lanier Group AI Office — free 20-minute evaluation (pricing after evaluation)">The Lanier Group AI Office (free evaluation)</option>
-              <option value="AI Contractor Office — pricing after free evaluation">AI Contractor Office (pricing after evaluation)</option>
-              <option value="AI Service Office — pricing after free evaluation">AI Service Office (pricing after evaluation)</option>
+              <option value="The Lanier Group AI Office — free 20-minute evaluation">The Lanier Group AI Office (free evaluation)</option>
+              <option value="AI Office Setup — starting at $1,297 one-time">AI Office Setup (starting at $1,297 one-time)</option>
+              <option value="AI Office Training — $997 per workshop">AI Office Training ($997 per workshop)</option>
+              <option value="AI Office Support — starting at $197/month">AI Office Support (starting at $197/month)</option>
+              <option value="AI Contractor Office — starting at $2,497 one-time, then Support $197/mo">AI Contractor Office (starting at $2,497 one-time + Support $197/mo)</option>
+              <option value="AI Service Office — starting at $2,497 one-time, then Support $197/mo">AI Service Office (starting at $2,497 one-time + Support $197/mo)</option>
             </select></label>
           <label>Your question <span class="opt" id="q-opt">(optional)</span>
             <textarea name="question" rows="3" placeholder="Anything you want to know before you start"></textarea></label>
@@ -136,12 +139,15 @@
       "basic": ["Social Media Manager — Basic: $297/mo + $149 one-time setup, 4 posts/week", "Social Media Manager: Basic"],
       "next-level": ["Social Media Manager — Next Level: $497/mo, 5 posts/week, no setup fee", "Social Media Manager: Next Level"],
       "next-level-plus": ["Social Media Manager — Next Level+: $797/mo, daily posts, no setup fee", "Social Media Manager: Next Level+"],
-      "ai-office": ["The Lanier Group AI Office — free 20-minute evaluation (pricing after evaluation)", "The Lanier Group AI Office"],
-      "contractor": ["AI Contractor Office — pricing after free evaluation", "AI Contractor Office"],
-      "service": ["AI Service Office — pricing after free evaluation", "AI Service Office"],
-      "core": ["The Lanier Group AI Office — free 20-minute evaluation (pricing after evaluation)", "The Lanier Group AI Office"],
-      "office": ["The Lanier Group AI Office — free 20-minute evaluation (pricing after evaluation)", "The Lanier Group AI Office"],
-      "full-office": ["The Lanier Group AI Office — free 20-minute evaluation (pricing after evaluation)", "The Lanier Group AI Office"]
+      "ai-office": ["The Lanier Group AI Office — free 20-minute evaluation", "The Lanier Group AI Office"],
+      "setup": ["AI Office Setup — starting at $1,297 one-time", "AI Office Setup"],
+      "training": ["AI Office Training — $997 per workshop", "AI Office Training"],
+      "support": ["AI Office Support — starting at $197/month", "AI Office Support"],
+      "contractor": ["AI Contractor Office — starting at $2,497 one-time, then Support $197/mo", "AI Contractor Office"],
+      "service": ["AI Service Office — starting at $2,497 one-time, then Support $197/mo", "AI Service Office"],
+      "core": ["The Lanier Group AI Office — free 20-minute evaluation", "The Lanier Group AI Office"],
+      "office": ["The Lanier Group AI Office — free 20-minute evaluation", "The Lanier Group AI Office"],
+      "full-office": ["The Lanier Group AI Office — free 20-minute evaluation", "The Lanier Group AI Office"]
     };
     var qs = new URLSearchParams(window.location.search);
     var planKey = (qs.get("plan") || "").toLowerCase();
