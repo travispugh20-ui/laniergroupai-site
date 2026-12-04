@@ -1,17 +1,25 @@
-/* The Lanier Group — orange and charcoal brand. */
+/* The Lanier Group — AI Office ad palette A: electric blue + safety orange on deep charcoal.
+   Palette values from Campaign 2/ads-v1 (render_color_variations.py, A_electric-orange).
+   --blue-deep is a darker shade of the palette blue, used only for small blue text and
+   blue links on light backgrounds so they meet WCAG AA contrast. */
 :root {
-  --charcoal: #2B2B2B;
-  --copper: #D9662B;
-  --copper-deep: #B04A17; /* small text / button fill on cream: 4.95:1 */
-  --copper-light: #E37B45;
-  --copper-soft: #E08A58;
-  --cream: #F7F3EC;
-  --cream-dark: #E4DDD2;
-  --ink: #2C2A28;
-  --ink-muted: #5C5852;
-  --white: #FFFDF8;
-  --line: rgba(217, 102, 43, 0.35);
-  --shadow: 0 12px 40px rgba(43, 43, 43, 0.16);
+  --charcoal: #0B0E13;      /* palette A bg-deep */
+  --bg-panel: #151A22;      /* palette A bg */
+  --copper: #1E8CFF;        /* palette A accent: electric blue */
+  --copper-deep: #1562B2;   /* darker electric blue for small text on light (5.6:1) */
+  --copper-light: #1E8CFF;  /* palette A accent on dark (5.75:1 on bg-deep) */
+  --copper-soft: #C9D6EB;   /* palette A soft */
+  --orange: #FF5A1F;        /* palette A accent-bright: safety orange (CTA buttons) */
+  --orange-hover: #FF7444;
+  --cream: #F3F5F8;         /* palette A cream */
+  --cream-dark: #DCE2EB;
+  --ink: #0B0E13;
+  --ink-muted: #4A5568;
+  --white: #FFFFFF;
+  --soft: #C9D6EB;
+  --muted-dark: #9AA8C0;    /* palette A muted */
+  --line: rgba(30, 140, 255, 0.45);
+  --shadow: 0 12px 40px rgba(11, 14, 19, 0.16);
   --serif: "Outfit", "Helvetica Neue", Arial, sans-serif;
   --sans: "Outfit", "Helvetica Neue", Arial, sans-serif;
   --mono: "Space Mono", ui-monospace, monospace;
@@ -44,9 +52,9 @@ a:hover { color: var(--copper-deep); }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(43, 43, 43, 0.96);
+  background: rgba(11, 14, 19, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(217, 102, 43, 0.4);
+  border-bottom: 1px solid rgba(30, 140, 255, 0.4);
 }
 .site-header .wrap {
   display: flex;
@@ -86,7 +94,7 @@ a:hover { color: var(--copper-deep); }
   font-weight: 500;
 }
 .nav a:hover { color: var(--copper-light); }
-.nav .btn { color: var(--cream); }
+.nav .btn { color: var(--charcoal); }
 .nav .btn:hover { color: var(--charcoal); }
 
 .menu-toggle {
@@ -106,23 +114,23 @@ a:hover { color: var(--copper-deep); }
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.35rem;
-  background: var(--copper-deep);
-  color: var(--cream);
+  background: var(--orange);
+  color: var(--charcoal);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  border: 2px solid var(--copper-deep);
+  border: 2px solid var(--orange);
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .btn:hover {
-  background: var(--copper-light);
-  border-color: var(--copper-light);
+  background: var(--orange-hover);
+  border-color: var(--orange-hover);
   color: var(--charcoal);
 }
 .btn-ghost {
   background: transparent;
   color: var(--cream);
-  border-color: rgba(247, 243, 236, 0.55);
+  border-color: rgba(201, 214, 235, 0.6);
 }
 .btn-ghost:hover {
   background: transparent;
@@ -308,7 +316,7 @@ h2 {
 }
 .plan-mid {
   border: 2px solid var(--copper);
-  background: #FFF8F0;
+  background: #EEF5FF;
 }
 .plan h3 {
   font-family: var(--serif);
@@ -390,7 +398,7 @@ h2 {
   width: min(320px, 100%);
   height: auto;
   border-radius: 12px;
-  border: 1px solid rgba(217, 102, 43, 0.45);
+  border: 1px solid rgba(30, 140, 255, 0.45);
   object-fit: cover;
 }
 .about-art figcaption {
@@ -406,7 +414,7 @@ h2 {
 }
 .about-art figcaption span {
   font-size: 0.95rem;
-  color: rgba(247, 243, 236, 0.82);
+  color: rgba(201, 214, 235, 0.9);
 }
 @media (max-width: 860px) {
   .about-art img { width: min(240px, 70%); }
@@ -424,7 +432,7 @@ h2 {
   flex-direction: column;
   gap: 0.45rem;
 }
-.site-footer p { margin: 0; color: rgba(247, 243, 236, 0.82); }
+.site-footer p { margin: 0; color: rgba(201, 214, 235, 0.9); }
 .site-footer a { color: var(--copper-light); }
 
 
@@ -454,7 +462,7 @@ h2 {
 .promo-text strong { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .promo-short { display: none; }
 .promo-go { font-weight: 700; color: var(--copper-deep); text-decoration: underline; text-underline-offset: 3px; }
-:root { --teal: #0A3633; }
+:root { --teal: #1562B2; } /* was old teal #0A3633; now darker electric blue for small text on light */
 .promo-note {
   background: var(--white);
   border: 2px solid var(--copper);
@@ -572,13 +580,13 @@ h2 {
 .plan-actions { display: flex; flex-direction: column; gap: 0.6rem; }
 .plan-actions .btn { width: 100%; text-align: center; }
 .btn-outline { background: transparent; color: var(--copper-deep); border-color: var(--copper-deep); }
-.btn-outline:hover { background: var(--copper-deep); border-color: var(--copper-deep); color: var(--cream); }
+.btn-outline:hover { background: var(--copper-deep); border-color: var(--copper-deep); color: var(--white); }
 .terms { font-size: 0.9rem; color: var(--ink-muted); margin: -0.6rem 0 1rem; }
 .fine a { color: var(--charcoal); font-weight: 600; }
 .trust { background: var(--charcoal); color: var(--cream); padding: 1.6rem 1.6rem 1.3rem; margin: 0 0 2.6rem; border-left: 6px solid var(--copper); }
 .trust-title { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 1rem; color: var(--cream); }
 .trust-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; }
-.trust-list li { font-size: 1.02rem; line-height: 1.5; color: rgba(247, 243, 236, 0.92); }
+.trust-list li { font-size: 1.02rem; line-height: 1.5; color: rgba(201, 214, 235, 0.92); }
 .trust-list li:last-child { grid-column: 1 / -1; }
 .trust-list strong { display: block; color: var(--copper-light); font-size: 1.08rem; margin-bottom: 0.15rem; }
 @media (max-width: 700px) { .trust-list { grid-template-columns: 1fr; } .trust { padding: 1.3rem 1.2rem 1rem; } }
@@ -587,3 +595,229 @@ h2 {
 .offer-box p { margin: 0; font-size: 1.02rem; line-height: 1.5; }
 .pick-note { font-size: 0.95rem; color: var(--ink-muted); margin: -0.4rem 0 1rem; }
 .special-hero .promo-kicker { color: var(--copper-light); }
+
+/* ============================================================
+   AI Office (added offering) — palette A: electric blue + safety orange
+   ============================================================ */
+.legal-tm { font-size: 0.8rem; line-height: 1.55; color: var(--muted-dark); max-width: 70rem; }
+
+.aio-kicker, .aio-label {
+  font-family: var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--copper);
+  margin: 0 0 1.1rem;
+}
+.aio-orange { color: var(--orange); }
+.aio-headline {
+  font-family: var(--serif);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin: 0 0 1.2rem;
+}
+
+/* Home-page AI Office band */
+.aio-band {
+  background:
+    radial-gradient(ellipse 60% 80% at 95% 0%, rgba(30, 140, 255, 0.28), transparent 60%),
+    var(--charcoal);
+  color: var(--soft);
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.aio-band-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.aio-band .aio-headline { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.aio-sub {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-style: italic;
+  color: var(--orange);
+  margin: 0 0 1.1rem;
+  max-width: 34rem;
+}
+.aio-support { color: var(--soft); margin: 0 0 1rem; max-width: 36rem; }
+.aio-promise { color: var(--white); font-weight: 700; margin: 0 0 1.8rem; }
+.aio-band-angles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.aio-band-angles li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--copper);
+  padding: 1rem 1.2rem;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.aio-band-angles span { font-family: var(--mono); color: var(--copper); font-size: 0.85rem; }
+
+/* AI Office page hero */
+.aio-hero {
+  background:
+    radial-gradient(ellipse 55% 70% at 85% 10%, rgba(30, 140, 255, 0.30), transparent 60%),
+    var(--charcoal);
+  color: var(--soft);
+  padding: 5.5rem 0 5rem;
+}
+.aio-hero .aio-headline { font-size: clamp(2.3rem, 5vw, 4rem); max-width: 20ch; }
+.aio-hero .aio-support { font-size: 1.2rem; margin-bottom: 2rem; }
+
+/* Audience strip */
+.aio-audience {
+  background: var(--bg-panel);
+  color: var(--soft);
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.aio-audience p { margin: 0 0 0.9rem; font-size: 0.98rem; }
+.aio-audience strong { color: var(--white); }
+.aio-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.aio-tags span {
+  border: 1px solid rgba(30, 140, 255, 0.55);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(30, 140, 255, 0.08);
+}
+
+/* Angles */
+.aio-angles { background: var(--cream); }
+.aio-angles .aio-label { color: var(--copper-deep); }
+.aio-angles h2 { color: var(--charcoal); }
+.aio-intro { color: var(--ink-muted); max-width: 40rem; margin: 0 0 2.2rem; }
+.aio-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.aio-card {
+  background: var(--white);
+  border: 1px solid var(--cream-dark);
+  border-top: 4px solid var(--copper);
+  padding: 1.7rem 1.5rem 1.8rem;
+  box-shadow: var(--shadow);
+}
+.aio-icon { width: 42px; height: 42px; margin-bottom: 1rem; }
+.aio-card h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.22rem;
+  line-height: 1.3;
+  color: var(--charcoal);
+  margin: 0 0 0.7rem;
+  min-height: 3.2em;
+}
+.aio-card p { margin: 0; color: var(--ink-muted); font-size: 1.02rem; }
+
+.aio-also {
+  margin-top: 2.2rem;
+  background: var(--white);
+  border: 1px solid var(--cream-dark);
+  border-left: 4px solid var(--orange);
+  padding: 1.4rem 1.6rem 1.2rem;
+}
+.aio-also .aio-label { color: var(--copper-deep); margin-bottom: 0.8rem; font-size: 0.72rem; }
+.aio-also ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.aio-also li { position: relative; padding-left: 1.2rem; color: var(--ink-muted); font-size: 0.98rem; }
+.aio-also li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.62em;
+  width: 0.45rem; height: 0.45rem; border-radius: 50%;
+  background: var(--orange);
+}
+.aio-also li strong { color: var(--charcoal); }
+.aio-note { margin: 0.9rem 0 0; font-size: 0.86rem; color: var(--ink-muted); }
+
+/* Promise band */
+.aio-promise-wrap { background: var(--cream); padding-top: 0; }
+.aio-promise-band {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  color: var(--white);
+}
+.aio-promise-band > div { text-align: center; padding: 2rem 1.2rem; }
+.aio-promise-band > div + div { border-left: 1px solid var(--line); }
+.aio-promise-band span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.5rem;
+}
+.aio-promise-band strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; }
+
+/* Evaluation */
+.aio-eval { background: var(--charcoal); color: var(--soft); }
+.aio-eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+.aio-eval h2 { color: var(--white); font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.aio-eval-lede { margin: 0 0 1.6rem; }
+.aio-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+.aio-email { color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.aio-email:hover { color: var(--copper); }
+.aio-call-note { margin: 1rem 0 0; color: var(--muted-dark); font-size: 0.95rem; }
+
+.aio-form {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  padding: 1.8rem 1.6rem 1.5rem;
+}
+.aio-field { margin-bottom: 1.1rem; }
+.aio-form label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 0.45rem;
+}
+.aio-form input {
+  width: 100%;
+  background: var(--charcoal);
+  color: var(--white);
+  border: 1px solid #33507A;
+  padding: 0.8rem 0.85rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.aio-form input:focus { outline: 2px solid var(--copper); outline-offset: 1px; border-color: var(--copper); }
+.aio-form .btn { width: 100%; cursor: pointer; font: inherit; font-weight: 700; margin-top: 0.3rem; }
+.aio-form-note { margin: 0.9rem 0 0; text-align: center; color: var(--muted-dark); font-size: 0.92rem; }
+.aio-preview-note {
+  display: none;
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px dashed var(--orange);
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.aio-preview-note.is-visible { display: block; }
+.aio-preview-note a { color: var(--white); }
+
+@media (max-width: 860px) {
+  .aio-band-grid, .aio-cards, .aio-eval-grid { grid-template-columns: 1fr; }
+  .aio-band { padding: 3.4rem 0; }
+  .aio-hero { padding: 3.6rem 0 3.4rem; }
+  .aio-card h3 { min-height: 0; }
+  .aio-promise-band { grid-template-columns: 1fr; }
+  .aio-promise-band > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .aio-eval-grid { gap: 2rem; }
+}
+.hero {
+  background:
+    radial-gradient(ellipse 50% 60% at 80% 0%, rgba(30, 140, 255, 0.22), transparent 60%),
+    var(--charcoal);
+}
+.site-header .nav .btn { padding: 0.55rem 1rem; }
