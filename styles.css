@@ -1,24 +1,26 @@
-/* The Lanier Group — AI Office ad palette A: electric blue + safety orange on deep charcoal.
-   Palette values from Campaign 2/ads-v1 (render_color_variations.py, A_electric-orange).
-   --blue-deep is a darker shade of the palette blue, used only for small blue text and
-   blue links on light backgrounds so they meet WCAG AA contrast. */
+/* The Lanier Group — logo teal + safety orange on deep charcoal.
+   Accent teal is sampled from the dark teal arrow in assets/logo.png (#0A3633).
+   A lighter same-hue teal is used on dark backgrounds; the exact logo teal is
+   used for text and links on light backgrounds (12:1 on cream). Buttons stay
+   safety orange (#FF5A1F). Dark backgrounds stay charcoal so the orange logo
+   and orange buttons keep clear contrast. */
 :root {
-  --charcoal: #0B0E13;      /* palette A bg-deep */
-  --bg-panel: #151A22;      /* palette A bg */
-  --copper: #1E8CFF;        /* palette A accent: electric blue */
-  --copper-deep: #1562B2;   /* darker electric blue for small text on light (5.6:1) */
-  --copper-light: #1E8CFF;  /* palette A accent on dark (5.75:1 on bg-deep) */
-  --copper-soft: #C9D6EB;   /* palette A soft */
-  --orange: #FF5A1F;        /* palette A accent-bright: safety orange (CTA buttons) */
+  --charcoal: #0B0E13;
+  --bg-panel: #151A22;
+  --copper: #1C9991;        /* lighter logo-hue teal on dark (5.54:1 on charcoal) */
+  --copper-deep: #0A3633;   /* exact logo arrow teal, for text on light (12:1) */
+  --copper-light: #1C9991;
+  --copper-soft: #C5DDDA;
+  --orange: #FF5A1F;        /* CTA buttons — unchanged */
   --orange-hover: #FF7444;
-  --cream: #F3F5F8;         /* palette A cream */
-  --cream-dark: #DCE2EB;
+  --cream: #F7F3EC;         /* logo cream */
+  --cream-dark: #D5DEDC;
   --ink: #0B0E13;
-  --ink-muted: #4A5568;
+  --ink-muted: #3D5A57;
   --white: #FFFFFF;
-  --soft: #C9D6EB;
-  --muted-dark: #9AA8C0;    /* palette A muted */
-  --line: rgba(30, 140, 255, 0.45);
+  --soft: #C5DDDA;
+  --muted-dark: #8FB3AF;
+  --line: rgba(28, 153, 145, 0.45);
   --shadow: 0 12px 40px rgba(11, 14, 19, 0.16);
   --serif: "Outfit", "Helvetica Neue", Arial, sans-serif;
   --sans: "Outfit", "Helvetica Neue", Arial, sans-serif;
@@ -54,7 +56,7 @@ a:hover { color: var(--copper-deep); }
   z-index: 40;
   background: rgba(11, 14, 19, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(30, 140, 255, 0.4);
+  border-bottom: 1px solid rgba(28, 153, 145, 0.4);
 }
 .site-header .wrap {
   display: flex;
@@ -316,7 +318,7 @@ h2 {
 }
 .plan-mid {
   border: 2px solid var(--copper);
-  background: #EEF5FF;
+  background: #E8F4F3;
 }
 .plan h3 {
   font-family: var(--serif);
@@ -398,7 +400,7 @@ h2 {
   width: min(320px, 100%);
   height: auto;
   border-radius: 12px;
-  border: 1px solid rgba(30, 140, 255, 0.45);
+  border: 1px solid rgba(28, 153, 145, 0.45);
   object-fit: cover;
 }
 .about-art figcaption {
@@ -462,7 +464,7 @@ h2 {
 .promo-text strong { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .promo-short { display: none; }
 .promo-go { font-weight: 700; color: var(--copper-deep); text-decoration: underline; text-underline-offset: 3px; }
-:root { --teal: #1562B2; } /* was old teal #0A3633; now darker electric blue for small text on light */
+:root { --teal: #0A3633; } /* exact logo arrow teal */
 .promo-note {
   background: var(--white);
   border: 2px solid var(--copper);
@@ -597,7 +599,7 @@ h2 {
 .special-hero .promo-kicker { color: var(--copper-light); }
 
 /* ============================================================
-   AI Office (added offering) — palette A: electric blue + safety orange
+   AI Office (added offering) — logo teal + safety orange
    ============================================================ */
 .legal-tm { font-size: 0.8rem; line-height: 1.55; color: var(--muted-dark); max-width: 70rem; }
 
@@ -623,7 +625,7 @@ h2 {
 /* Home-page AI Office band */
 .aio-band {
   background:
-    radial-gradient(ellipse 60% 80% at 95% 0%, rgba(30, 140, 255, 0.28), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 95% 0%, rgba(28, 153, 145, 0.28), transparent 60%),
     var(--charcoal);
   color: var(--soft);
   padding: 4.5rem 0;
@@ -663,7 +665,7 @@ h2 {
 /* AI Office page hero */
 .aio-hero {
   background:
-    radial-gradient(ellipse 55% 70% at 85% 10%, rgba(30, 140, 255, 0.30), transparent 60%),
+    radial-gradient(ellipse 55% 70% at 85% 10%, rgba(28, 153, 145, 0.30), transparent 60%),
     var(--charcoal);
   color: var(--soft);
   padding: 5.5rem 0 5rem;
@@ -683,13 +685,13 @@ h2 {
 .aio-audience strong { color: var(--white); }
 .aio-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .aio-tags span {
-  border: 1px solid rgba(30, 140, 255, 0.55);
+  border: 1px solid rgba(28, 153, 145, 0.55);
   border-radius: 999px;
   padding: 0.3rem 0.85rem;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--cream);
-  background: rgba(30, 140, 255, 0.08);
+  background: rgba(28, 153, 145, 0.08);
 }
 
 /* Angles */
@@ -787,7 +789,7 @@ h2 {
   width: 100%;
   background: var(--charcoal);
   color: var(--white);
-  border: 1px solid #33507A;
+  border: 1px solid #2A5A56;
   padding: 0.8rem 0.85rem;
   font: inherit;
   font-size: 1rem;
@@ -817,7 +819,7 @@ h2 {
 }
 .hero {
   background:
-    radial-gradient(ellipse 50% 60% at 80% 0%, rgba(30, 140, 255, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 0%, rgba(28, 153, 145, 0.22), transparent 60%),
     var(--charcoal);
 }
 .site-header .nav .btn { padding: 0.55rem 1rem; }
