@@ -1,4 +1,4 @@
-/* PREVIEW (not live): subtle pop on the hero circle-and-dot motif.
+/* Subtle pop on the hero circle-and-dot motif.
    Hover on desktop, tap on touch. No new libraries.
    Soft Web Audio pop plays with the flash after a user gesture. */
 (function () {
@@ -101,12 +101,6 @@
       if (ctx) playPopSound();
     });
   }
-
-  /* Expose the exact voice so the preview WAV can be rendered offline. */
-  window.__lanierBubblePop = {
-    schedulePop: schedulePop,
-    duration: 0.12
-  };
 
   document.querySelectorAll(".aio-hero-motif").forEach(function (el) {
     var locked = false;
