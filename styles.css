@@ -2036,6 +2036,7 @@ body.theme-green main h1, body.theme-green main h2 { color: #fff; }
   width: min(100%, 260px);
   display: block;
 }
+.aio-pop-glow,
 .aio-pop-flash,
 .aio-pop-bits {
   position: absolute;
@@ -2043,6 +2044,22 @@ body.theme-green main h1, body.theme-green main h2 { color: #fff; }
   top: 50%;
   pointer-events: none;
   z-index: 2;
+}
+.aio-pop-glow {
+  z-index: 3;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(248, 255, 230, 0.7) 16%,
+    rgba(200, 252, 44, 0.42) 40%,
+    rgba(200, 252, 44, 0) 70%
+  );
+  mix-blend-mode: screen;
 }
 .aio-pop-flash {
   width: 72%;
@@ -2091,6 +2108,9 @@ body.theme-green main h1, body.theme-green main h2 { color: #fff; }
 .aio-hero-motif.is-popping .aio-ring-2 { animation-delay: 0.03s; }
 .aio-hero-motif.is-popping .aio-ring-3 { animation-delay: 0.06s; }
 .aio-hero-motif.is-popping .aio-ring-4 { animation-delay: 0.09s; }
+.aio-hero-motif.is-popping .aio-pop-glow {
+  animation: aio-bubble-light 200ms ease-out both;
+}
 .aio-hero-motif.is-popping .aio-pop-flash {
   animation: aio-bubble-flash 420ms ease-out both;
 }
@@ -2126,6 +2146,11 @@ body.theme-green main h1, body.theme-green main h2 { color: #fff; }
   80% { transform: scale(0.76); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
+@keyframes aio-bubble-light {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.16); }
+  30% { opacity: 0.82; transform: translate(-50%, -50%) scale(0.72); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.28); }
+}
 @keyframes aio-bubble-flash {
   0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.48); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(1.22); }
@@ -2145,10 +2170,12 @@ body.theme-green main h1, body.theme-green main h2 { color: #fff; }
   .aio-hero-motif.is-popping .aio-hub-flash,
   .aio-hero-motif.is-popping .aio-ring,
   .aio-hero-motif.is-popping .aio-spokes,
+  .aio-hero-motif.is-popping .aio-pop-glow,
   .aio-hero-motif.is-popping .aio-pop-flash,
   .aio-hero-motif.is-popping .aio-pop-bits i {
     animation: none !important;
   }
+  .aio-hero-motif.is-popping .aio-pop-glow,
   .aio-hero-motif.is-popping .aio-pop-flash,
   .aio-hero-motif.is-popping .aio-pop-bits {
     display: none;
