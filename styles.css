@@ -259,7 +259,7 @@ h2 {
 /* How it works */
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.15rem;
   counter-reset: step;
 }
@@ -823,3 +823,55 @@ h2 {
     var(--charcoal);
 }
 .site-header .nav .btn { padding: 0.55rem 1rem; }
+
+/* The Lanier Group AI Office — ladder and packages (replaces Office in a Box on this preview) */
+#ai-office-plans, #ladder { scroll-margin-top: 4.5rem; }
+.aio-pricing-intro { max-width: 46rem; color: var(--ink-muted); margin: -0.4rem 0 1.6rem; font-size: 1.05rem; }
+.aio-ladder {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  margin-bottom: 2.2rem;
+}
+.aio-step, .aio-pkg {
+  background: var(--white);
+  border: 1px solid var(--cream-dark);
+  padding: 1.5rem 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+}
+.aio-step-num {
+  font-family: var(--mono);
+  color: var(--copper-deep);
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+.aio-step h3, .aio-pkg h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--charcoal);
+  margin: 0 0 0.45rem;
+}
+.price-after {
+  font-weight: 700;
+  color: var(--copper-deep);
+  margin: 0 0 0.7rem;
+  font-size: 1rem;
+}
+.aio-step p, .aio-pkg p { color: var(--ink-muted); font-size: 0.98rem; margin: 0 0 1rem; flex: 1; }
+.aio-step .plan-actions, .aio-pkg .plan-actions { margin-top: auto; }
+.aio-pkg-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--charcoal);
+  margin: 0.4rem 0 0.5rem;
+}
+.aio-pkg-intro { color: var(--ink-muted); max-width: 44rem; margin: 0 0 1.3rem; }
+.aio-pkgs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.aio-pkg { border-top: 4px solid var(--copper); }
+@media (max-width: 860px) {
+  .aio-ladder, .aio-pkgs { grid-template-columns: 1fr; }
+}
