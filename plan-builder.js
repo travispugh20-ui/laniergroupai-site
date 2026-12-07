@@ -1,7 +1,9 @@
-/* The Lanier Group AI Office — plan builder (PREVIEW v3, NOT live).
-   SIMULATED BACK END: submissions are saved to this browser's localStorage and
-   logged to the console only. Nothing is sent to any server, CRM, calendar or
-   email service. See submitRequest() for the TODO hooks for the real back end. */
+/* The Lanier Group AI Office — plan builder.
+   BACK END: each request is POSTed to a Google Apps Script web app owned by
+   travispugh20@gmail.com. The script adds a row to the Lanier Leads sheet, puts a
+   tentative hold on Travis's calendar, emails Travis, and emails the customer a
+   confirmation. If the post fails, the request is kept in this browser (localStorage)
+   and the visitor is asked to call or email instead. */
 (function () {
   "use strict";
 
@@ -16,9 +18,9 @@
   var SEPARATE_TOTAL = PRICES.setup + PRICES.training + PRICES.supportInvoice; // 2,491
   var BUNDLE_SAVES = SEPARATE_TOTAL - PRICES.bundle;                            // 194
 
-  var STORE_REQUESTS = "lanier_ai_office_requests_preview";
-  var STORE_SEQ = "lanier_ai_office_request_seq_preview";
-  var FIRST_REQUEST_NO = 1043;
+  var BACKEND_URL = "https://script.google.com/macros/s/AKfycbzKOzE_4WMaIfexGPWmX5ToTR0frw2LGE96DgiIHf6oMF072rxaqTI_-ntrP9Cfm8w/exec";   // Apps Script web app /exec URL
+  var BACKEND_TIMEOUT_MS = 30000;
+  var STORE_REQUESTS = "lanier_ai_office_requests_unsent";
 
   var state = { path: null, mode: "bundle", step: 1, answers: {}, requestNo: null };
 
@@ -184,16 +186,6 @@
     return out;
   }
 
-  function nextRequestNumber() {
-    var n = FIRST_REQUEST_NO;
-    try {
-      var stored = parseInt(localStorage.getItem(STORE_SEQ) || "", 10);
-      if (!isNaN(stored) && stored >= FIRST_REQUEST_NO) n = stored;
-      localStorage.setItem(STORE_SEQ, String(n + 1));
-    } catch (e) { /* storage blocked: fall back to the first number */ }
-    return "AO-" + n;
-  }
-
   function fmtDate(v) {
     if (!v) return "";
     var p = v.split("-");
@@ -201,26 +193,50 @@
     return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   }
 
-  /* ---------------- SIMULATED submit ---------------- */
-  function submitRequest(payload) {
-    // Preview: keep a copy in this browser and log it. No network calls.
+  /* ---------------- submit to the back end ---------------- */
+  function keepLocalCopy(payload) {
     try {
       var list = JSON.parse(localStorage.getItem(STORE_REQUESTS) || "[]");
+      list = list.filter(function (x) { return x.client_id !== payload.client_id; });
       list.push(payload);
       localStorage.setItem(STORE_REQUESTS, JSON.stringify(list));
+    } catch (e) { /* storage blocked: ignore */ }
+  }
+  function dropLocalCopy(payload) {
+    try {
+      var list = JSON.parse(localStorage.getItem(STORE_REQUESTS) || "[]");
+      localStorage.setItem(STORE_REQUESTS, JSON.stringify(list.filter(function (x) { return x.client_id !== payload.client_id; })));
     } catch (e) { /* ignore */ }
-    console.log("[PREVIEW] AI Office request (simulated, nothing sent):", payload);
+  }
 
-    /* TODO (real back end — do NOT connect without Travis's recorded OK):
-       1. CRM row: add a Leads row (request number, path, plan selection, starting estimate,
-          contact, industry, team size, stack, answers, preferred intro-call windows,
-          status "New — intro call requested").
-       2. Tentative hold: create a TENTATIVE calendar hold on Travis's calendar for the first
-          preferred window, titled "Tentative — intro call, <business>, <request number>".
-       3. Email to Travis: send the full request packet to Travis.
-       4. Confirmation: send the customer a confirmation email from
-          hello@laniergroupai.net with the request number and what happens next.
-       No analytics or tracking pixels yet. */
+  // Resolves {ok:true, request_number} or {ok:false, error}. Never rejects.
+  function submitRequest(payload) {
+    keepLocalCopy(payload); // fallback copy, removed once the server confirms
+    if (!BACKEND_URL || BACKEND_URL.indexOf("http") !== 0 || !window.fetch) {
+      console.warn("Back end not configured; request kept in this browser only.");
+      return Promise.resolve({ ok: false, error: "not_configured" });
+    }
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, BACKEND_TIMEOUT_MS) : null;
+    return fetch(BACKEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, // simple request: no CORS preflight
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (timer) clearTimeout(timer);
+      if (data && data.ok && data.request_number) { dropLocalCopy(payload); return { ok: true, request_number: data.request_number }; }
+      return { ok: false, error: (data && data.error) || "server" };
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      console.warn("Request post failed:", err);
+      return { ok: false, error: "network" };
+    });
+  }
+
+  function newClientId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* fall through */ }
+    return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   }
 
   /* ---------------- wire up ---------------- */
@@ -267,12 +283,11 @@
       var t = collect(this);
       state.answers.callTimes = t;
       var sel = selection();
-      var reqNo = nextRequestNumber();
-      state.requestNo = reqNo;
+      if (!state.clientId) state.clientId = newClientId();
       var payload = {
-        request_number: reqNo,
+        client_id: state.clientId,
         submitted_at: new Date().toISOString(),
-        preview_simulated: true,
+        page: window.location.origin + window.location.pathname,
         path: state.path === "eval" ? "Free evaluation" : "I already know what I want",
         plan_mode: state.path === "known" ? (state.mode === "bundle" ? "AI Service Office bundle" : "À la carte") : null,
         selection_lines: sel.lines,
@@ -286,9 +301,23 @@
         avoid_times: t.avoid_times || "",
         consent: t.consent === "yes"
       };
-      submitRequest(payload);
-      renderConfirmation(payload);
-      showStep(4);
+      var btn = $('button[type="submit"]', this);
+      var btnLabel = btn.textContent;
+      btn.disabled = true; btn.textContent = "Sending…";
+      showError("#t-error", "");
+      submitRequest(payload).then(function (res) {
+        btn.disabled = false; btn.textContent = btnLabel;
+        if (res.ok) {
+          payload.request_number = res.request_number;
+          state.requestNo = res.request_number;
+          renderConfirmation(payload);
+          showStep(4);
+        } else if (res.error === "invalid") {
+          showError("#t-error", "Something in the form needs another look (check your email, phone and call days), then try again.");
+        } else {
+          showError("#t-error", "We could not send your request just now. Nothing was lost on your end, so you can press the button again, or call (945) 403-4434 or email hello@laniergroupai.net and we will take it from there.");
+        }
+      });
     });
 
     ["#q-form", "#t-form"].forEach(function (sel) {
