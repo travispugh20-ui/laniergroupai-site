@@ -18,7 +18,7 @@
   var SEPARATE_TOTAL = PRICES.setup + PRICES.training + PRICES.supportInvoice; // 2,491
   var BUNDLE_SAVES = SEPARATE_TOTAL - PRICES.bundle;                            // 194
 
-  var BACKEND_URL = "__BACKEND_URL__";   // Apps Script web app /exec URL
+  var BACKEND_URL = "https://script.google.com/macros/s/AKfycbzKOzE_4WMaIfexGPWmX5ToTR0frw2LGE96DgiIHf6oMF072rxaqTI_-ntrP9Cfm8w/exec";   // Apps Script web app /exec URL
   var BACKEND_TIMEOUT_MS = 30000;
   var STORE_REQUESTS = "lanier_ai_office_requests_unsent";
 
