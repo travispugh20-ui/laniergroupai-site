@@ -227,6 +227,9 @@
     post(payload).then(function (res) {
       sending = false;
       if (res.ok) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', { method: 'chat' });
+        }
         sent = true;
         root.classList.remove("lgc-formmode");
         var first = name.split(/\s+/)[0];

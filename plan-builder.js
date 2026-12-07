@@ -308,6 +308,9 @@
       submitRequest(payload).then(function (res) {
         btn.disabled = false; btn.textContent = btnLabel;
         if (res.ok) {
+          if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', { method: 'consultation_form' });
+          }
           payload.request_number = res.request_number;
           state.requestNo = res.request_number;
           renderConfirmation(payload);
