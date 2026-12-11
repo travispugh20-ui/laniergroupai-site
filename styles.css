@@ -982,7 +982,7 @@ body.special-page,
   --accent-white: #FFF8F3;
   --em-body: #1F3A37;
   --em-eyebrow: #B8420A;
-  --cta-fg: #0A3633;
+  --cta-fg: #1A1A1A;   /* charcoal text on orange fills (Dec 11, 5:03 PM CT: Travis said orange text looked fuzzy) */
   --ad-serif: "Fraunces", "Times New Roman", Georgia, serif;
 }
 
@@ -1568,7 +1568,7 @@ body.aio-page main .aio-hero-contact a:hover { color: var(--accent-ink); }
   --em-body: #1F3A37;
   --em-muted: #4F6764;
   --em-eyebrow: #B8420A;
-  --cta-fg: #0A3633;
+  --cta-fg: #1A1A1A;   /* charcoal text on orange fills (Dec 11, 5:03 PM CT: Travis said orange text looked fuzzy) */
   --em-line: rgba(255, 114, 24, 0.30);
   --em-line-strong: rgba(255, 114, 24, 0.65);
 }
@@ -2533,11 +2533,21 @@ body.theme-orange .skip-link { color: var(--cta-fg); }
 .aio-accent, .path-price, .reels-opt-price, .home-hero .aio-accent { color: var(--accent-large); }
 /* Orange buttons: dark teal text on #FF7218 (4.83:1), lighter orange on hover (5.64:1) */
 body.theme-orange .btn:not(.btn-ghost):not(.btn-outline),
-.btn-orange { background: #FF7218; border-color: #FF7218; color: #0A3633; }
+.btn-orange { background: #FF7218; border-color: #FF7218; color: #1A1A1A; }
 body.theme-orange .btn:not(.btn-ghost):not(.btn-outline):hover,
-.btn-orange:hover { background: #FF8A3D; border-color: #FF8A3D; color: #0A3633; }
+.btn-orange:hover { background: #FF8A3D; border-color: #FF8A3D; color: #1A1A1A; }
 /* Soft glows must read on white: pop glow uses normal blending */
 .aio-pop-glow { mix-blend-mode: normal; }
 /* Footer stays dark teal: keep text light inside it */
 body.theme-orange .site-footer, body.theme-orange .site-footer * { --em-body: #F7F3EC; }
 body.theme-orange .aio-accent, body.theme-orange .path-price, body.theme-orange .reels-opt-price, body.theme-orange .home-hero .aio-accent { color: var(--accent-large); }
+
+/* ========================================================================
+   PREVIEW (NOT live) — charcoal text on orange (Dec 11, 2026, 5:03 PM CT)
+   Text sitting on #FF7218 / hover #FF8A3D is near-black charcoal #1A1A1A.
+   ======================================================================== */
+:root { --cta-fg: #1A1A1A; }
+body.theme-orange .skip-link,
+body.theme-orange .btn-outline:hover { color: #1A1A1A; }
+.btn, .btn-orange, .skip-link, .how3-num, .ind-step-num, .pb-badge, .pb-confirm-check,
+.pb-steps li.is-current span, .pb-chips label:has(input:checked) { text-shadow: none; }

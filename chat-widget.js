@@ -274,12 +274,12 @@
 
   function build() {
     root = el("div", "lgc-root");
-    launch = el("button", "lgc-launch", "<img src=\"assets/logo.png?v=orangewhite2-20261211\" alt=\"\" width=\"30\" height=\"30\"><span>Questions? Chat with us</span>");
+    launch = el("button", "lgc-launch", "<img src=\"assets/logo.png?v=charcoal-20261211\" alt=\"\" width=\"30\" height=\"30\"><span>Questions? Chat with us</span>");
     launch.type = "button"; launch.setAttribute("aria-expanded", "false"); launch.setAttribute("aria-controls", "lgc-panel");
     panel = el("div", "lgc-panel");
     panel.id = "lgc-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Chat with The Lanier Group");
     panel.innerHTML =
-      "<div class=\"lgc-head\"><img src=\"assets/logo.png?v=orangewhite2-20261211\" alt=\"\" width=\"36\" height=\"36\">" +
+      "<div class=\"lgc-head\"><img src=\"assets/logo.png?v=charcoal-20261211\" alt=\"\" width=\"36\" height=\"36\">" +
       "<div class=\"lgc-head-text\"><strong>The Lanier Group</strong><span>Ask about the AI Office &middot; automated answers</span></div>" +
       "<button type=\"button\" class=\"lgc-close\" aria-label=\"Close chat\">&times;</button></div>";
     log = el("div", "lgc-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite");

@@ -3,7 +3,7 @@
 .lgc-root *, .lgc-root *::before, .lgc-root *::after { box-sizing: border-box; }
 .lgc-launch {
   display: inline-flex; align-items: center; gap: 0.55rem;
-  background: #FF7218; color: #0A3633; border: 2px solid #FF7218; border-radius: 999px;
+  background: #FF7218; color: #1A1A1A; border: 2px solid #FF7218; border-radius: 999px;
   padding: 0.75rem 1.15rem 0.75rem 0.8rem; font: 800 1rem/1 "Outfit", Arial, sans-serif; cursor: pointer;
   box-shadow: 0 10px 30px rgba(10,54,51,0.28), 0 0 0 4px rgba(255,114,24,0.15);
 }
@@ -37,17 +37,17 @@
 .lgc-bot .lgc-bubble { background: #FFF8F3; border: 1px solid rgba(255,114,24,0.22); border-top-left-radius: 4px; color: #1F3A37; }
 .lgc-bot a { color: #B8420A; text-decoration: underline; }
 .lgc-me { align-self: flex-end; }
-.lgc-me .lgc-bubble { background: #FF7218; color: #0A3633; font-weight: 600; border-top-right-radius: 4px; }
+.lgc-me .lgc-bubble { background: #FF7218; color: #1A1A1A; font-weight: 600; border-top-right-radius: 4px; }
 .lgc-sign { display: block; margin-top: 0.45rem; font-style: italic; color: #4F6764; font-size: 0.85rem; }
 .lgc-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.9rem 0.6rem; }
 .lgc-chip { background: transparent; color: #B8420A; border: 1px solid rgba(255,114,24,0.6); border-radius: 999px; padding: 0.4rem 0.75rem; font: 600 0.84rem/1.1 "Outfit", Arial, sans-serif; cursor: pointer; }
 .lgc-chip:hover { background: rgba(255,114,24,0.14); }
-.lgc-chip.lgc-chip-strong { background: #FF7218; color: #0A3633; font-weight: 800; }
+.lgc-chip.lgc-chip-strong { background: #FF7218; color: #1A1A1A; font-weight: 800; }
 .lgc-chip.lgc-chip-strong:hover { background: #FF8A3D; }
 .lgc-input { display: flex; gap: 0.5rem; padding: 0.7rem 0.9rem 0.8rem; border-top: 1px solid rgba(255,114,24,0.22); background: #FFF8F3; }
 .lgc-input input[type="text"] { flex: 1; min-width: 0; background: #FFFFFF; color: #0A3633; border: 1px solid rgba(255,114,24,0.45); border-radius: 999px; padding: 0.65rem 0.95rem; font: 400 1rem "Outfit", Arial, sans-serif; }
 .lgc-input input::placeholder { color: #6F8280; }
-.lgc-send { background: #FF7218; color: #0A3633; border: 0; border-radius: 999px; padding: 0 1.1rem; font: 800 0.95rem "Outfit", Arial, sans-serif; cursor: pointer; }
+.lgc-send { background: #FF7218; color: #1A1A1A; border: 0; border-radius: 999px; padding: 0 1.1rem; font: 800 0.95rem "Outfit", Arial, sans-serif; cursor: pointer; }
 .lgc-send:hover { background: #FF8A3D; }
 .lgc-send[disabled] { opacity: 0.6; cursor: default; }
 .lgc-root.lgc-formmode .lgc-chips { display: none; }
@@ -73,3 +73,6 @@
   .lgc-chip { white-space: nowrap; flex: none; }
   .lgc-panel { width: 100%; max-width: 100%; height: min(78vh, calc(100vh - 20px)); border-radius: 16px; }
 }
+
+/* Charcoal text on orange (Dec 11, 2026) */
+.lgc-launch, .lgc-launch:hover, .lgc-send, .lgc-send:hover, .lgc-chip.lgc-chip-strong, .lgc-me .lgc-bubble { color: #1A1A1A; text-shadow: none; }
