@@ -2381,3 +2381,9 @@ a.ind-hub-card:hover { transform: translateY(-3px); border-color: var(--lime); }
   .ind-prose { font-size: 1.05rem; }
   .ind-hero-cta .btn, .ind-final-cta .btn { width: 100%; }
 }
+
+/* AI Social preview: small-print Reel notes under the social tiers */
+.plan-fine {
+  font-size: 0.82rem;
+  margin-top: 1rem;
+}
