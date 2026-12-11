@@ -1077,6 +1077,9 @@ body.special-page .legal-tm { color: #B8C4B0; }
   filter: blur(8px);
 }
 .aio-cta-flare-soft { width: 140%; height: 240%; }
+.plan-cta-wrap { display: block; width: 100%; }
+.plan-cta-wrap .aio-cta-flare { width: 125%; height: 330%; }
+.plan-cta-wrap .btn { width: 100%; }
 
 /* 3s loop: rest, snap-on at 0.38–0.50s, smooth fade by ~1.32s. Matches the ad. */
 @keyframes aio-cta-flare {
@@ -2458,3 +2461,15 @@ body.theme-green .skip-link { color: var(--cta-fg); }
   .home-hero .aio-hero-copy .aio-support { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Plan buttons: lime halo pulse on the same 3s beat as the evaluation button flare */
+.plan-cta-wrap .btn { animation: plan-cta-halo 3s linear infinite; }
+@keyframes plan-cta-halo {
+  0%, 12% { box-shadow: 0 0 0 0 rgba(200, 252, 44, 0); }
+  16.67% { box-shadow: 0 0 22px 6px rgba(200, 252, 44, 0.75), 0 0 48px 14px rgba(200, 252, 44, 0.35); }
+  30% { box-shadow: 0 0 18px 4px rgba(200, 252, 44, 0.4), 0 0 40px 10px rgba(200, 252, 44, 0.15); }
+  44%, 100% { box-shadow: 0 0 10px 1px rgba(200, 252, 44, 0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-cta-wrap .btn { animation: none !important; box-shadow: 0 0 12px 2px rgba(200, 252, 44, 0.25); }
+}
