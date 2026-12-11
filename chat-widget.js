@@ -188,11 +188,11 @@
     f.innerHTML =
       "<h4>Have Travis follow up</h4>" +
       "<label>Your name<input type=\"text\" name=\"name\" autocomplete=\"name\" maxlength=\"120\" required></label>" +
-      "<label>Business or trade <span style=\"font-weight:400;color:#B8C4B0\">(optional)</span><input type=\"text\" name=\"business\" autocomplete=\"organization\" maxlength=\"160\" placeholder=\"For example: plumbing, Smith Plumbing\"></label>" +
+      "<label>Business or trade <span style=\"font-weight:400;color:#4F6764\">(optional)</span><input type=\"text\" name=\"business\" autocomplete=\"organization\" maxlength=\"160\" placeholder=\"For example: plumbing, Smith Plumbing\"></label>" +
       "<label>Phone<input type=\"tel\" name=\"phone\" autocomplete=\"tel\" maxlength=\"40\" inputmode=\"tel\"></label>" +
       "<label>Email<input type=\"email\" name=\"email\" autocomplete=\"email\" maxlength=\"160\"></label>" +
       "<p>A phone number or an email is enough.</p>" +
-      "<label class=\"lgc-consent\"><input type=\"checkbox\" name=\"consent\"><span>OK for The Lanier Group to contact me by phone or email about my question. No texts. See our <a href=\"privacy.html\" style=\"color:#C8FC2C\">Privacy</a> page.</span></label>" +
+      "<label class=\"lgc-consent\"><input type=\"checkbox\" name=\"consent\"><span>OK for The Lanier Group to contact me by phone or email about my question. No texts. See our <a href=\"privacy.html\" style=\"color:#B8420A\">Privacy</a> page.</span></label>" +
       "<div class=\"lgc-hp\" aria-hidden=\"true\"><label>Leave this empty<input type=\"text\" name=\"company_fax\" tabindex=\"-1\" autocomplete=\"off\"></label></div>" +
       "<p class=\"lgc-err\" role=\"alert\" hidden></p>" +
       "<div class=\"lgc-actions\"><button type=\"submit\" class=\"lgc-chip lgc-chip-strong\">Send to Travis</button><button type=\"button\" class=\"lgc-chip lgc-cancel\">Not now</button></div>" +
@@ -274,12 +274,12 @@
 
   function build() {
     root = el("div", "lgc-root");
-    launch = el("button", "lgc-launch", "<img src=\"assets/logo.png?v=vibrant20261211\" alt=\"\" width=\"30\" height=\"30\"><span>Questions? Chat with us</span>");
+    launch = el("button", "lgc-launch", "<img src=\"assets/logo.png?v=orangewhite2-20261211\" alt=\"\" width=\"30\" height=\"30\"><span>Questions? Chat with us</span>");
     launch.type = "button"; launch.setAttribute("aria-expanded", "false"); launch.setAttribute("aria-controls", "lgc-panel");
     panel = el("div", "lgc-panel");
     panel.id = "lgc-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Chat with The Lanier Group");
     panel.innerHTML =
-      "<div class=\"lgc-head\"><img src=\"assets/logo.png?v=vibrant20261211\" alt=\"\" width=\"36\" height=\"36\">" +
+      "<div class=\"lgc-head\"><img src=\"assets/logo.png?v=orangewhite2-20261211\" alt=\"\" width=\"36\" height=\"36\">" +
       "<div class=\"lgc-head-text\"><strong>The Lanier Group</strong><span>Ask about the AI Office &middot; automated answers</span></div>" +
       "<button type=\"button\" class=\"lgc-close\" aria-label=\"Close chat\">&times;</button></div>";
     log = el("div", "lgc-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite");
