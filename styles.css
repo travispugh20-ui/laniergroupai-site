@@ -2551,3 +2551,26 @@ body.theme-orange .skip-link,
 body.theme-orange .btn-outline:hover { color: #1A1A1A; }
 .btn, .btn-orange, .skip-link, .how3-num, .ind-step-num, .pb-badge, .pb-confirm-check,
 .pb-steps li.is-current span, .pb-chips label:has(input:checked) { text-shadow: none; }
+
+/* ========================================================================
+   PREVIEW (NOT live) — bigger "From $49" on the homepage AI Social card
+   (Dec 11, 2026, 5:12 PM CT, Travis: "Make the from 49 bigger")
+   ======================================================================== */
+.path-price.path-price-big {
+  display: flex; align-items: baseline; flex-wrap: nowrap; gap: 0.15rem;
+  font-weight: 800; line-height: 1; white-space: nowrap;
+  margin: auto 0 1.1rem; padding-top: 0.4rem;
+}
+.path-price-big .path-from {
+  font-size: 1.05rem; font-weight: 700; color: var(--accent-ink); margin-right: 0.45rem;
+  align-self: flex-start; padding-top: 0.35rem;
+  font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.path-price-big .path-amount {
+  font-family: var(--ad-serif); font-weight: 800; font-size: clamp(3.4rem, 5.2vw, 4.4rem);
+  letter-spacing: -0.02em; color: var(--accent-large);
+}
+.path-price-big .path-per { font-size: 1.25rem; font-weight: 700; color: var(--em-muted); margin-left: 0.1rem; }
+@media (max-width: 860px) {
+  .path-price-big .path-amount { font-size: 3.6rem; }
+}
