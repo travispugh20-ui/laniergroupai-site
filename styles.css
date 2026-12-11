@@ -2394,3 +2394,67 @@ body.theme-green .plan ul li.plan-stack {
   font-size: 0.82rem;
   margin-top: 1rem;
 }
+
+/* ========================================================================
+   Two-path homepage (PREVIEW): AI Social | AI Office choice + labeled sections
+   ======================================================================== */
+.skip-link {
+  position: absolute; left: 0.8rem; top: -4rem; z-index: 100;
+  background: var(--lime); color: var(--cta-fg); font-weight: 800;
+  padding: 0.6rem 1rem; border-radius: 999px; text-decoration: none;
+}
+body.theme-green .skip-link { color: var(--cta-fg); }
+.skip-link:focus { top: 0.6rem; }
+
+.home-hero { padding: 3.6rem 0 3.4rem; }
+.home-hero .aio-support { max-width: 34rem; margin: 0; }
+.path-choice {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem;
+  margin-top: 2.2rem; position: relative; z-index: 2;
+}
+.path-card {
+  background: rgba(10, 42, 28, 0.88);
+  border: 1px solid var(--em-line-strong);
+  border-top: 4px solid var(--lime);
+  padding: 1.7rem 1.6rem 1.6rem;
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-width: 0;
+}
+.path-for {
+  font-family: var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 0.75rem; color: var(--em-eyebrow); margin: 0 0 0.5rem;
+}
+.path-title { font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 0.6rem; }
+.path-line { color: var(--em-body); font-size: 1.12rem; margin: 0 0 1rem; max-width: 32rem; }
+.path-price { color: var(--lime); font-weight: 800; font-size: 1.3rem; margin: 0 0 1.3rem; margin-top: auto; padding-top: 0.2rem; }
+.path-card .btn { margin: 0; }
+.home-hero .aio-hero-contact { margin: 1.4rem 0 0; }
+
+.path-section { padding: 4.25rem 0 3.4rem; }
+.path-social { background: var(--em-deep); border-top: 4px solid var(--lime); }
+.path-office { overflow: hidden; background: var(--em-lift); border-top: 4px solid var(--lime); padding-bottom: 3rem; }
+.path-section .section-intro { margin-bottom: 1.6rem; }
+.path-office .aio-support { color: var(--em-body); font-size: 1.2rem; max-width: 36rem; margin: 0 0 0.5rem; }
+.path-office .aio-promise { color: #fff; font-weight: 700; margin: 0 0 1.6rem; }
+.path-office .hero-angles { margin-top: 2.2rem; }
+#pricing { scroll-margin-top: 4.5rem; }
+.cards.cards-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#how + .aio-green-island { margin-top: 0; }
+.shared-info { padding: 3.4rem 0 1rem; background: var(--em-deep); }
+.shared-info .trust { margin-bottom: 1.8rem; }
+.trust-title { font-size: 1.35rem; }
+.path-office .btn-row .aio-cta-wrap { display: inline-flex; }
+
+@media (max-width: 860px) {
+  .path-choice { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-top: 1.8rem; }
+  .path-card { padding: 1.4rem 1.2rem 1.3rem; }
+  .path-card .btn { width: 100%; text-align: center; }
+  .path-line { font-size: 1.05rem; }
+  .cards.cards-two { grid-template-columns: minmax(0, 1fr); }
+  .path-section { padding: 3rem 0 2.6rem; }
+  .path-office .btn-row { flex-direction: column; align-items: stretch; }
+  .path-office .btn-row .btn { width: 100%; text-align: center; }
+  .path-office .aio-cta-wrap { display: block; }
+  .home-hero .aio-hero-copy .aio-support { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
