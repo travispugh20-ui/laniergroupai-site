@@ -2382,7 +2382,14 @@ a.ind-hub-card:hover { transform: translateY(-3px); border-color: var(--lime); }
   .ind-hero-cta .btn, .ind-final-cta .btn { width: 100%; }
 }
 
-/* AI Social preview: small-print Reel notes under the social tiers */
+/* AI Social final preview: stacked-tier lead-in line ("Everything in ..., plus:") */
+.plan li.plan-stack,
+body.theme-green .plan ul li.plan-stack {
+  padding-left: 0;
+  font-weight: 700;
+}
+.plan li.plan-stack::before { display: none; }
+/* AI Social final preview: landing-page ad-spend fine print under the social tiers */
 .plan-fine {
   font-size: 0.82rem;
   margin-top: 1rem;
